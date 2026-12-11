@@ -3,23 +3,28 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nuestra Historia</title>
+  <title>Lo que compartimos</title>
   <style>
-    /* Estilos generales y tipografía */
     :root {
-      --primary-color: #e63946;
-      --secondary-color: #f1faee;
-      --accent-color: #a8dadc;
-      --text-color: #1d3557;
+      --primary-color: #8d5b6c;
+      --bg-start: #f8f5f2;
+      --bg-end: #efeae6;
+      --border-soft: #e6d5da;
+      --text-main: #2f2e33;
+      --text-muted: #6e6a6f;
       --card-bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
     }
 
     body {
       margin: 0;
       padding: 20px;
       font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #f8f9fa;
-      color: var(--text-color);
+      background: linear-gradient(135deg, var(--bg-start), var(--bg-end));
+      color: var(--text-main);
       display: flex;
       justify-content: center;
       align-items: center;
@@ -27,159 +32,107 @@
     }
 
     .container {
-      max-width: 600px;
+      max-width: 620px;
       width: 100%;
       background: var(--card-bg);
-      border-radius: 16px;
-      padding: 30px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      border-radius: 18px;
+      padding: 40px 32px;
+      box-shadow: 0 12px 30px rgba(47, 46, 51, 0.08);
       text-align: center;
     }
 
     h1 {
+      font-family: Georgia, 'Times New Roman', serif;
       color: var(--primary-color);
-      font-size: 2rem;
-      margin-bottom: 8px;
+      font-size: 1.95rem;
+      font-weight: normal;
+      margin: 0 0 14px 0;
     }
 
     .subtitle {
-      font-size: 1.1rem;
-      color: #6c757d;
-      margin-bottom: 25px;
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin: 0 auto 30px auto;
+      max-width: 480px;
     }
 
-    /* Estructura del contador de tiempo */
-    .timer-container {
-      background-color: #fff0f3;
-      border: 1px solid #ffccd5;
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 30px;
-    }
-
-    .timer-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-top: 15px;
-    }
-
-    .time-card {
-      background: var(--card-bg);
-      padding: 12px 5px;
-      border-radius: 8px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-    }
-
-    .time-card .number {
-      display: block;
-      font-size: 1.5rem;
-      font-weight: bold;
-      color: var(--primary-color);
-    }
-
-    .time-card .label {
-      font-size: 0.8rem;
-      color: #6c757d;
-      text-transform: uppercase;
-    }
-
-    /* Galería de imágenes */
+    /* Galería de recuerdos */
     .gallery {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 15px;
-      margin-bottom: 25px;
+      gap: 14px;
+      margin-bottom: 30px;
     }
 
     .gallery img {
       width: 100%;
-      height: 180px;
+      height: 200px;
       object-fit: cover;
-      border-radius: 10px;
-      transition: transform 0.3s ease;
+      border-radius: 12px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
 
     .gallery img:hover {
       transform: scale(1.03);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
     }
 
-    /* Nota final */
+    /* Separador y nota final */
+    .divider {
+      width: 60px;
+      height: 2px;
+      background-color: var(--border-soft);
+      margin: 0 auto 22px auto;
+    }
+
     .message {
+      font-family: Georgia, 'Times New Roman', serif;
       font-style: italic;
-      color: #495057;
-      line-height: 1.6;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin: 0 auto;
+      max-width: 480px;
+    }
+
+    /* Ajuste para pantallas pequeñas */
+    @media (max-width: 480px) {
+      .container {
+        padding: 28px 20px;
+      }
+
+      h1 {
+        font-size: 1.65rem;
+      }
+
+      .gallery img {
+        height: 220px;
+      }
     }
   </style>
 </head>
 <body>
 
   <div class="container">
-    <h1>Nuestro tiempo juntos ❤️</h1>
-    <p class="subtitle">Cada segundo a tu lado es una bendición para mi, Mariana</p>
-
-    <!-- Sección del Contador -->
-    <div class="timer-container">
-      <h3>Tiempo juntos:</h3>
-      <div class="timer-grid">
-        <div class="time-card">
-          <span class="number" id="days">0</span>
-          <span class="label">Días</span>
-        </div>
-        <div class="time-card">
-          <span class="number" id="hours">0</span>
-          <span class="label">Horas</span>
-        </div>
-        <div class="time-card">
-          <span class="number" id="minutes">0</span>
-          <span class="label">Minutos</span>
-        </div>
-        <div class="time-card">
-          <span class="number" id="seconds">0</span>
-          <span class="label">Segundos</span>
-        </div>
-      </div>
-    </div>
+    <h1>Gracias por lo que compartimos</h1>
+    <p class="subtitle">
+      Mariana, a pesar del tiempo tan corto que compartimos, aprecié cada minuto a tu lado.
+    </p>
 
     <!-- Sección de Galería -->
     <div class="gallery">
-      <!-- Reemplazar las URLs por las fotos deseadas -->
       <img src="IMG_3824.jpg" alt="Recuerdo 1">
       <img src="9fd28dad-9acc-466e-8090-b6edb7d9944a.JPG" alt="Recuerdo 2">
       <img src="4b755b93-a818-4cd7-9d3c-f2fd395156f5.JPG" alt="Recuerdo 3">
     </div>
 
+    <div class="divider"></div>
+
     <!-- Mensaje personalizado -->
     <p class="message">
-      "Te admiro y quiero profundamente. Verdaderamente no le sé a la programación. Disculpame amor mio"
+      "Te admiro y quiero profundamente. Aunque hoy sigamos como amigos, agradezco haber coincidido contigo y guardo cada recuerdo con mucho cariño."
     </p>
   </div>
 
-  <script>
-    // CONFIGURACIÓN: Define la fecha de inicio (Año, Mes [0-11], Día, Hora, Minutos)
-    // Nota: Los meses en JavaScript van de 0 (Enero) a 11 (Diciembre).
-    const fechaInicio = new Date(2026, 5, 19, 18, 0, 0); 
-
-    function actualizarContador() {
-      const ahora = new Date();
-      const diferencia = ahora - fechaInicio;
-
-      // Cálculos de conversión de milisegundos
-      const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
-      const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
-      const minutos = Math.floor((diferencia / (1000 * 60)) % 60);
-      const segundos = Math.floor((diferencia / 1000) % 60);
-
-      // Renderizado en el DOM
-      document.getElementById('days').innerText = dias;
-      document.getElementById('hours').innerText = horas;
-      document.getElementById('minutes').innerText = minutos;
-      document.getElementById('seconds').innerText = segundos;
-    }
-
-    // Ejecución continua cada segundo
-    setInterval(actualizarContador, 1000);
-    actualizarContador();
-  </script>
 </body>
 </html>
